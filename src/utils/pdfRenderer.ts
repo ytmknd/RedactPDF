@@ -2,6 +2,9 @@ import { GlobalWorkerOptions, getDocument, type PDFDocumentProxy, type PDFPagePr
 
 GlobalWorkerOptions.workerSrc = new URL("pdfjs-dist/legacy/build/pdf.worker.min.mjs", import.meta.url).toString();
 
+// Served by the pdfjs-assets plugin in vite.config.ts.
+const pdfjsAssetsBase = `${import.meta.env.BASE_URL}pdfjs/`;
+
 export type RenderedPageInfo = {
   widthPx: number;
   heightPx: number;
@@ -13,6 +16,10 @@ export async function loadPdfDocument(data: ArrayBuffer): Promise<PDFDocumentPro
   const loadingTask = getDocument({
     data,
     useWorkerFetch: true,
+    cMapUrl: `${pdfjsAssetsBase}cmaps/`,
+    cMapPacked: true,
+    standardFontDataUrl: `${pdfjsAssetsBase}standard_fonts/`,
+    wasmUrl: `${pdfjsAssetsBase}wasm/`,
   });
   return loadingTask.promise;
 }

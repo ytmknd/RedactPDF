@@ -145,9 +145,11 @@ export function PdfMaskEditor({
     renderFailedFallback,
   ]);
 
+  // Resizing the overlay canvas (zoom, page change) wipes its contents, so this
+  // must also depend on canvasSize to repaint the masks at the new scale.
   useEffect(() => {
     const overlayCanvas = overlayCanvasRef.current;
-    if (!overlayCanvas) {
+    if (!overlayCanvas || canvasSize.width === 0 || canvasSize.height === 0) {
       return;
     }
 
@@ -188,7 +190,7 @@ export function PdfMaskEditor({
       ctx.strokeRect(x, y, width, height);
       ctx.restore();
     }
-  }, [draftRect, masks]);
+  }, [canvasSize, draftRect, masks]);
 
   const getLocalPoint = (event: ReactPointerEvent<HTMLCanvasElement>) => {
     const rect = event.currentTarget.getBoundingClientRect();

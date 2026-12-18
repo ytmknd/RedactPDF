@@ -9,6 +9,8 @@ export type AppMessages = {
   generatingProgressWithCount: (done: number, total: number) => string;
   generationCompleted: string;
   filePickerLabel: string;
+  filePickerDropHint: string;
+  filePickerDropActive: string;
   pageControls: {
     ariaLabel: string;
     previous: string;
@@ -25,6 +27,7 @@ export type AppMessages = {
     loadPdfPrefix: string;
     generatePdfFallback: string;
     generatePdfPrefix: string;
+    notPdfFile: string;
   };
 };
 
@@ -40,6 +43,8 @@ const JA_MESSAGES: AppMessages = {
   generatingProgressWithCount: (done, total) => `安全な黒塗りPDFを生成中... ${done}/${total}ページ`,
   generationCompleted: "生成が完了しました。ダウンロードを開始しました。",
   filePickerLabel: "PDFファイルを選択",
+  filePickerDropHint: "またはPDFファイルをここにドラッグ＆ドロップ",
+  filePickerDropActive: "ここにドロップしてください",
   pageControls: {
     ariaLabel: "ページ操作",
     previous: "前へ",
@@ -56,6 +61,7 @@ const JA_MESSAGES: AppMessages = {
     loadPdfPrefix: "PDF読み込みエラー",
     generatePdfFallback: "PDF生成に失敗しました。",
     generatePdfPrefix: "PDF生成エラー",
+    notPdfFile: "PDFファイルをドロップしてください。",
   },
 };
 
@@ -72,6 +78,8 @@ const EN_MESSAGES: AppMessages = {
     `Generating securely redacted PDF... ${done}/${total} pages`,
   generationCompleted: "Generation completed. Download started.",
   filePickerLabel: "Select PDF file",
+  filePickerDropHint: "or drag & drop a PDF file here",
+  filePickerDropActive: "Drop the file here",
   pageControls: {
     ariaLabel: "Page controls",
     previous: "Previous",
@@ -88,6 +96,7 @@ const EN_MESSAGES: AppMessages = {
     loadPdfPrefix: "PDF load error",
     generatePdfFallback: "Failed to generate PDF.",
     generatePdfPrefix: "PDF generation error",
+    notPdfFile: "Please drop a PDF file.",
   },
 };
 

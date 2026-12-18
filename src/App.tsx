@@ -154,6 +154,9 @@ function App() {
           onPickFile={handlePickFile}
           disabled={isLoadingPdf || isGenerating}
           label={messages.filePickerLabel}
+          dropHint={messages.filePickerDropHint}
+          dropActiveLabel={messages.filePickerDropActive}
+          notPdfMessage={messages.errors.notPdfFile}
         />
         {isLoadingPdf && <p className="status">{messages.loadingPdf}</p>}
         {errorMessage && <p className="error">{errorMessage}</p>}
